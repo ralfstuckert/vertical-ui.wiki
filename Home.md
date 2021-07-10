@@ -14,7 +14,7 @@ I have prepared the example as a Spring Boot based application in the backed, wi
 
 The architecture of our stupid simple web shop looks like this:
 
-![initial27](images/initial27.jpeg)
+![](images/initial27.jpeg)
 
 The browser accesses the application via a router, which limits access to the backend, helps with the CORS problem, and may also perform some security checks. The web-server hosts the AngularJS application and the assets. The AngularJS application itself communicates with the API-Gateway, which encapsulates the microservices in the backend, and provides services and data optimized for the UI. The [API-Gateway pattern](https://www.nginx.com/blog/building-microservices-using-an-api-gateway/) is often used in order to not to bloat the microservices with functionality where it not belongs to. We will see its advantages later on. The gateway talks to the backend microservice, which then perform their dedicated functionality using their own isolated databases (the databases has been omitted for simplicity in the example code).
 
