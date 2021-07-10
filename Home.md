@@ -49,6 +49,7 @@ So, we made a change to the shopping cart without affecting the remaining applic
 The point is to avoid vertical limits in this kind of architecture. We have to separate our application into small sub-applications in all layers, namely persistence, service backend and frontend. In the backend this cut is often domain-driven, and in the front end we can use features to partition our application. For sure there are better ways and technologies to implement that, but I guess this is a step into the right direction.
 
 > We learn from failure, not from success!
+>
 > [Bram Stoker](https://en.wikipedia.org/wiki/Bram_Stoker)
 
-1) This was poor attempt to avoid the word monolith, which is – at the time of writing – mistakenly flavored with a bad smack.
+<sub>1) This was poor attempt to avoid the word monolith, which is – at the time of writing – mistakenly flavored with a bad smack.</sub>
