@@ -14,7 +14,7 @@ I have prepared the example as a Spring Boot based application in the backed, wi
 
 The architecture of our stupid simple web shop looks like this:
 
-![initial27](images/initial27.png)
+![initial27](images/initial27.jpeg)
 
 The browser accesses the application via a router, which limits access to the backend, helps with the CORS problem, and may also perform some security checks. The web-server hosts the AngularJS application and the assets. The AngularJS application itself communicates with the API-Gateway, which encapsulates the microservices in the backend, and provides services and data optimized for the UI. The [API-Gateway pattern](https://www.nginx.com/blog/building-microservices-using-an-api-gateway/) is often used in order to not to bloat the microservices with functionality where it not belongs to. We will see its advantages later on. The gateway talks to the backend microservice, which then perform their dedicated functionality using their own isolated databases (the databases has been omitted for simplicity in the example code).
 
@@ -34,6 +34,7 @@ Hey wait! I’ve had look at your UI code. It’s not just the directives, there
 
 _Big words and bloated architecture. It ain’t worth it! You think so? Let’s make a small change to our application and examine its impact: Our customer does not like our shopping cart: “It just shows each items article number, and its amount. That’s not quite helpful. The user needs the article’s name…its price…and the sum of all items in the cart.”_
 
+![verticalShopSimpleCart](images/verticalShopSimpleCart.png)
 
 Well, yeah, she’s right. So let’s fix that. But the cart microservice does not provide more information. Article names and prices are the catalog service’ domain. So the cart service could call the catalog service and enrich its data? But that’s not the cart’s domain, it should not have to know about that. No, providing the data in a way appropriate for the UI is the job of the API gateway (finally it pays ;-). So instead of delegating all calls to the cart service, the cart’s API gateway merges the data from the cart with the catalog data to provide cart items with article names and prices:
 
