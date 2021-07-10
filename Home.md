@@ -6,7 +6,7 @@ The microservice architecture is en vogue, everybody seems to know all about it,
 
 So what is this article about? I’m currently working in a web project for a customer, where we are using [Spring Boot](http://projects.spring.io/spring-boot/) to create a microservice-based backend. We heavily use the [Job DSL](http://hardmockcafe.blogspot.de/2015/03/job-dsl-part-i.html) to drive our CI pipeline, and also all kind of configuration and tooling. And the front end is a single page application built with [Angular JS](https://angularjs.org/). So far, so good, but there is a catch. One goal of this microservice idea is to have independent development teams, that drive features within their own development cycle. In the backend this is feasible due to the microservice architecture. But the front end is still one large application. Angular allows to partition the application into modules, but after all it is assembled to one application, so this is a single point of integration. Let me explain that point using a practical example. It is a stupid-simple web shop, stripped down to the bones. It is just a catalog of items, which we can put into a shopping cart:
 
-verticalShop
+![verticalShop](images/verticalShop.png)
 
 I have prepared the example as a Spring Boot based application in the backed, with some AngularJS in the frontend. You will find the code on GitHub, the version we start with, is on the branch [one-ui](https://github.com/ralfstuckert/vertical-ui/tree/one-ui). All projects have maven and gradle builds, the readme will provide you enough information to run the application.
 
